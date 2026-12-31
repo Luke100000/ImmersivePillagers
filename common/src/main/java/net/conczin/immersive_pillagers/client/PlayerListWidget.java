@@ -1,5 +1,6 @@
 package net.conczin.immersive_pillagers.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.conczin.immersive_pillagers.network.packet.OpenWantedPosterPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -87,7 +88,7 @@ final class PlayerListWidget extends ObjectSelectionList<PlayerListWidget.Entry>
 
         @Override
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-            if (active && event.button() == 0) {
+            if (active && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 onPlayerSelected.accept(player);
                 return true;
             }

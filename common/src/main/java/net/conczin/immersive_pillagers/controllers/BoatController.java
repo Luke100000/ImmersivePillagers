@@ -13,7 +13,7 @@ public class BoatController {
     private static final float TURN_SPEED = 2.5f;
 
     public static void tick(Boat boat) {
-        if (boat.level().isClientSide() || !boat.entityTags().contains(ImmersivePillagers.HORDE_ENTITY_TAG) || !(boat.getControllingPassenger() instanceof Pillager pillager)) {
+        if (boat.level().isClientSide() || !boat.entityTags().contains(ImmersivePillagers.HORDE_ENTITY_TAG) || !(boat.getFirstPassenger() instanceof Pillager pillager)) {
             return;
         }
 
