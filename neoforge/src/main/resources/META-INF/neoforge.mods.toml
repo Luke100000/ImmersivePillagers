@@ -16,7 +16,7 @@ displayName = "Immersive Pillagers"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/immersive-pillagers"
 authors = "Luke100000"
 description = "Let the pillagers attack more creatively!"
-logoFile = "icon.png"
+iconFile = "icon.png"
 itemIcon = "minecraft:crossbow"
 
 [[dependencies.immersive_pillagers]]
