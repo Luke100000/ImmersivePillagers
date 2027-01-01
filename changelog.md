@@ -1,3 +1,7 @@
+# 0.2.0
+
+* Fixed random hordes not spawning
+
 # 0.1.6
 
 * Fixed a crash maybe

@@ -40,7 +40,7 @@ public final class SpawnManager {
             return;
         }
 
-        if (!HordeRegionData.get(level).isSpawningEnabledAt(position)) {
+        if (HordeRegionData.get(level).isLiberated(position)) {
             return;
         }
 
@@ -91,7 +91,7 @@ public final class SpawnManager {
         long timeSinceLastRaid = PlayerHordeData.get(player)
                 .ticksSinceLastRaid(waveType, gameTime)
                 .orElse(gameTime);
-        double chance = Math.min(5.0, timeSinceLastRaid / (double) ticksBetweenWaves) * SPAWN_CHECK_INTERVAL / ticksBetweenWaves;
+        double chance = Math.min(2.0, timeSinceLastRaid / (double) ticksBetweenWaves) * SPAWN_CHECK_INTERVAL / ticksBetweenWaves;
         return player.getRandom().nextDouble() < chance;
     }
 

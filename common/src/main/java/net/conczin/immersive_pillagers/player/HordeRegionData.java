@@ -20,18 +20,18 @@ public final class HordeRegionData extends SavedData {
     private static final String DATA_NAME = ImmersivePillagers.MOD_ID + "_horde_regions";
 
     private static final Codec<LongSet> LONG_SET_CODEC = Codec.LONG.listOf().xmap(LongOpenHashSet::new, ArrayList::new);
-    private static final Codec<HordeRegionData> CODEC = LONG_SET_CODEC.optionalFieldOf("enabled_spawn_regions", new LongOpenHashSet())
-            .xmap(HordeRegionData::new, HordeRegionData::enabledSpawnRegions)
+    private static final Codec<HordeRegionData> CODEC = LONG_SET_CODEC.optionalFieldOf("liberated_regions", new LongOpenHashSet())
+            .xmap(HordeRegionData::new, HordeRegionData::liberatedRegions)
             .codec();
 
-    private final LongSet enabledSpawnRegions;
+    private final LongSet liberatedRegions;
 
     public HordeRegionData() {
         this(new LongOpenHashSet());
     }
 
-    private HordeRegionData(LongSet enabledSpawnRegions) {
-        this.enabledSpawnRegions = new LongOpenHashSet(enabledSpawnRegions);
+    private HordeRegionData(LongSet liberatedRegions) {
+        this.liberatedRegions = new LongOpenHashSet(liberatedRegions);
     }
 
     public static HordeRegionData get(ServerLevel level) {
@@ -52,18 +52,18 @@ public final class HordeRegionData extends SavedData {
         return ChunkPos.asLong(Math.floorDiv(position.getX(), SPAWN_REGION_SIZE), Math.floorDiv(position.getZ(), SPAWN_REGION_SIZE));
     }
 
-    public void enableSpawningAt(BlockPos position) {
-        if (enabledSpawnRegions.add(spawnRegionKey(position))) {
+    public void liberate(BlockPos position) {
+        if (liberatedRegions.add(spawnRegionKey(position))) {
             setDirty();
         }
     }
 
-    public boolean isSpawningEnabledAt(BlockPos position) {
-        return enabledSpawnRegions.contains(spawnRegionKey(position));
+    public boolean isLiberated(BlockPos position) {
+        return liberatedRegions.contains(spawnRegionKey(position));
     }
 
-    public LongSet enabledSpawnRegions() {
-        return new LongOpenHashSet(enabledSpawnRegions);
+    public LongSet liberatedRegions() {
+        return new LongOpenHashSet(liberatedRegions);
     }
 
     @Override

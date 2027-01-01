@@ -180,7 +180,7 @@ public class ActiveHorde {
         }
 
         if (regionToLiberate != null) {
-            HordeRegionData.get(level).enableSpawningAt(regionToLiberate);
+            HordeRegionData.get(level).liberate(regionToLiberate);
             Component message = Component.translatable("message.immersive_pillagers.region_liberated");
             Vec3 center = regionToLiberate.getCenter();
             double range = 128.0 * 128.0;
