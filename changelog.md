@@ -1,6 +1,7 @@
 # 0.2.0
 
 * Fixed random hordes not spawning
+* Winning a war horde now also stops illagers from spawning in camps, outposts and labs nearby
 
 # 0.1.6
 

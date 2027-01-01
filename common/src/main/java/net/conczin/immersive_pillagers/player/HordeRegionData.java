@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.NotNull;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 
 public final class HordeRegionData extends SavedData {
     public static final int SPAWN_REGION_SIZE = 256;
+    private static final int LIBERATION_RADIUS = 128;
 
     private static final String DATA_NAME = ImmersivePillagers.MOD_ID + "_horde_regions";
 
@@ -52,9 +54,20 @@ public final class HordeRegionData extends SavedData {
         return ChunkPos.asLong(Math.floorDiv(position.getX(), SPAWN_REGION_SIZE), Math.floorDiv(position.getZ(), SPAWN_REGION_SIZE));
     }
 
+    // Liberates every region touched by the circle around the position
     public void liberate(BlockPos position) {
-        if (liberatedRegions.add(spawnRegionKey(position))) {
-            setDirty();
+        int minX = Math.floorDiv(position.getX() - LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int maxX = Math.floorDiv(position.getX() + LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int minZ = Math.floorDiv(position.getZ() - LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int maxZ = Math.floorDiv(position.getZ() + LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                int dx = position.getX() - Mth.clamp(position.getX(), x * SPAWN_REGION_SIZE, (x + 1) * SPAWN_REGION_SIZE - 1);
+                int dz = position.getZ() - Mth.clamp(position.getZ(), z * SPAWN_REGION_SIZE, (z + 1) * SPAWN_REGION_SIZE - 1);
+                if (dx * dx + dz * dz <= LIBERATION_RADIUS * LIBERATION_RADIUS && liberatedRegions.add(ChunkPos.asLong(x, z))) {
+                    setDirty();
+                }
+            }
         }
     }
 
