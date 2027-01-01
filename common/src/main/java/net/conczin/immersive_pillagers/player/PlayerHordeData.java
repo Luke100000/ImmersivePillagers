@@ -93,13 +93,8 @@ public final class PlayerHordeData extends SavedData {
         setDirty();
     }
 
-    public OptionalLong lastRaidTime(String waveType) {
-        Long time = lastRaidTimes.get(waveType);
-        return time == null ? OptionalLong.empty() : OptionalLong.of(time);
-    }
-
-    public OptionalLong ticksSinceLastRaid(String waveType, long gameTime) {
-        OptionalLong lastRaidTime = lastRaidTime(waveType);
+    public OptionalLong ticksSinceLastRaid(long gameTime) {
+        OptionalLong lastRaidTime = lastRaidTimes.values().stream().mapToLong(Long::longValue).max();
         return lastRaidTime.isPresent() ? OptionalLong.of(Math.max(0, gameTime - lastRaidTime.getAsLong())) : OptionalLong.empty();
     }
 
