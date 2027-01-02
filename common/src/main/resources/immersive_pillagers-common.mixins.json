@@ -4,7 +4,7 @@
   "package": "net.conczin.immersive_pillagers.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AbstractHorseMixin", "BoatControllerMixin", "EntityPersistenceMixin", "HorseControllerMixin", "PillagerMixin",
+    "BoatControllerMixin", "EntityPersistenceMixin", "HorseControllerMixin", "LeashedMountMixin", "NaturalSpawnerMixin", "PillagerMixin",
     "SpiderControllerMixin"
   ],
   "injectors": {

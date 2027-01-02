@@ -26,7 +26,7 @@ public class BoatRaiders {
             }
 
             Boat entity = new Boat(EntityType.OAK_BOAT, level, () -> Items.OAK_BOAT);
-            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), 2, target, PillagerManager.HORDE_BOAT));
+            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), 2, target, PillagerManager.HORDE_BOAT, members));
         }
         if (members.isEmpty()) {
             return Optional.empty();

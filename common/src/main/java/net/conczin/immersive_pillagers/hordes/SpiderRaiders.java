@@ -30,7 +30,7 @@ public class SpiderRaiders {
             level.addFreshEntity(entity);
 
             List<Raider> crew = level.getRandom().nextBoolean()
-                    ? HordeSpawnUtil.addPillagerCrew(level, entity, 1, PillagerManager.HORDE_SPIDER)
+                    ? HordeSpawnUtil.addPillagerCrew(level, entity, 1, PillagerManager.HORDE_SPIDER, members)
                     : HordeSpawnUtil.addVindicatorCrew(level, entity, 1);
             if (target != null) {
                 crew.forEach(raider -> raider.setTarget(target));
