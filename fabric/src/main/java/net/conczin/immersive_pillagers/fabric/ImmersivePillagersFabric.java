@@ -14,10 +14,18 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockSource;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.PatrollingMonster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ImmersivePillagersFabric implements ModInitializer {
@@ -52,9 +60,29 @@ public class ImmersivePillagersFabric implements ModInitializer {
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ImmersivePillagers.locate("main"), ImmersivePillagersItems.CREATIVE_TAB.get());
 
+        registerSpawnEggDispensing();
+
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> ImmersivePillagersCommands.register(dispatcher));
         ServerTickEvents.END_SERVER_TICK.register(PillagerManager::tick);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> PillagerManager.clearHordes());
         ServerEntityCombatEvents.AFTER_KILLED_OTHER_ENTITY.register((world, killer, killedEntity) -> PillagerManager.onLivingEntityKilled(killedEntity, killer));
+    }
+
+    // Vanilla only adds this to spawn eggs existing at bootstrap, Forge's spawn egg brings its own
+    private static void registerSpawnEggDispensing() {
+        DefaultDispenseItemBehavior behavior = new DefaultDispenseItemBehavior() {
+            @Override
+            protected ItemStack execute(BlockSource source, ItemStack stack) {
+                Direction direction = source.getBlockState().getValue(DispenserBlock.FACING);
+                EntityType<?> type = ((SpawnEggItem) stack.getItem()).getType(stack.getTag());
+                type.spawn(source.getLevel(), stack, null, source.getPos().relative(direction),
+                        MobSpawnType.DISPENSER, direction != Direction.UP, false);
+                stack.shrink(1);
+                return stack;
+            }
+        };
+        DispenserBlock.registerBehavior(ImmersivePillagersItems.UNDEAD_PILLAGER_SPAWN_EGG.get(), behavior);
+        DispenserBlock.registerBehavior(ImmersivePillagersItems.UNDEAD_EVOKER_SPAWN_EGG.get(), behavior);
+        DispenserBlock.registerBehavior(ImmersivePillagersItems.UNDEAD_VINDICATOR_SPAWN_EGG.get(), behavior);
     }
 }

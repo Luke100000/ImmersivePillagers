@@ -1,3 +1,7 @@
+# 0.3.0
+
+* Added spawn eggs
+
 # 0.2.0
 
 * Fixed random hordes not spawning
