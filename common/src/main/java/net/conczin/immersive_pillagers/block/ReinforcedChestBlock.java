@@ -41,6 +41,7 @@ public class ReinforcedChestBlock extends ChestBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState()
+                .setValue(LOCKED, false)
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(TYPE, ChestType.SINGLE)
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);

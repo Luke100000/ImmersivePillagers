@@ -33,6 +33,7 @@ public class ActiveHorde {
     private BlockPos regionToLiberate;
     private final Set<UUID> members = new HashSet<>();
     private boolean hasPlayerKill;
+    private int deaths;
     private final int initialMembers;
     private final ServerBossEvent bossEvent;
 
@@ -106,7 +107,8 @@ public class ActiveHorde {
         members.removeIf(this::removeInactiveMember);
 
         if (members.isEmpty()) {
-            if (hasPlayerKill) {
+            // Members which only despawned or unloaded do not count as defeated
+            if (hasPlayerKill && deaths * 2 >= initialMembers) {
                 awardWaveCompletion();
             }
             bossEvent.removeAllPlayers();
@@ -144,7 +146,10 @@ public class ActiveHorde {
                 return false;
             }
 
-            hasPlayerKill |= living.isDeadOrDying() && living.getKillCredit() instanceof ServerPlayer;
+            if (living.isDeadOrDying()) {
+                deaths++;
+                hasPlayerKill |= living.getKillCredit() instanceof ServerPlayer;
+            }
             return true;
         }
 
@@ -157,7 +162,8 @@ public class ActiveHorde {
             if (entity != null) {
                 Entity vehicle = entity.getVehicle();
                 entity.discard();
-                if (vehicle != null) {
+                // Only take the raid mounts along, not captured ones or player boats
+                if (vehicle != null && vehicle.entityTags().contains(ImmersivePillagers.HORDE_ENTITY_TAG)) {
                     vehicle.discard();
                 }
             }
@@ -179,7 +185,7 @@ public class ActiveHorde {
         }
 
         if (regionToLiberate != null) {
-            HordeRegionData.get(level).enableSpawningAt(regionToLiberate);
+            HordeRegionData.get(level).liberate(regionToLiberate);
             Component message = Component.translatable("message.immersive_pillagers.region_liberated");
             Vec3 center = Vec3.atCenterOf(regionToLiberate);
             double range = 128.0 * 128.0;

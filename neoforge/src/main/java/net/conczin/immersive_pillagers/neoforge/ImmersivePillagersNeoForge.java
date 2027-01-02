@@ -6,12 +6,16 @@ import net.conczin.immersive_pillagers.entity.UndeadEvoker;
 import net.conczin.immersive_pillagers.entity.UndeadPillager;
 import net.conczin.immersive_pillagers.entity.UndeadVindicator;
 import net.conczin.immersive_pillagers.network.Networking;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.monster.PatrollingMonster;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -26,6 +30,7 @@ public final class ImmersivePillagersNeoForge {
         modEventBus.addListener(ImmersivePillagersNeoForge::registerAttributes);
         modEventBus.addListener(ImmersivePillagersNeoForge::buildCreativeTabContents);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerPayloadHandlers);
+        modEventBus.addListener(ImmersivePillagersNeoForge::registerSpawnPlacements);
         ImmersivePillagers.init();
         if (ModList.get().isLoaded("immersive_aircraft")) {
             AircraftCompat.register();
@@ -58,6 +63,15 @@ public final class ImmersivePillagersNeoForge {
                     ImmersivePillagersItems.CREATIVE_TAB_KEY, ImmersivePillagersItems.CREATIVE_TAB.get()
             ));
         }
+    }
+
+    private static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(ImmersivePillagersEntities.UNDEAD_PILLAGER.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(ImmersivePillagersEntities.UNDEAD_VINDICATOR.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {

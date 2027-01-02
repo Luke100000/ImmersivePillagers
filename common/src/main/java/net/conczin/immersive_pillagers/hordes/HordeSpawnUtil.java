@@ -86,7 +86,8 @@ public class HordeSpawnUtil {
         entity.setYRot(level.getRandom().nextFloat() * 360.0f);
     }
 
-    public static List<Raider> addPillagerCrew(ServerLevel level, Entity vehicle, int seats, String hordeType) {
+    public static List<Raider> addPillagerCrew(ServerLevel level, Entity vehicle, int seats, String hordeType, List<Entity> horde) {
+        long pillagersBefore = horde.stream().filter(Pillager.class::isInstance).count();
         List<Raider> crew = new ArrayList<>();
         for (int i = 0; i < seats; i++) {
             Pillager pillager = EntityTypes.PILLAGER.create(level, EntitySpawnReason.EVENT);
@@ -97,7 +98,8 @@ public class HordeSpawnUtil {
             addRaiderToVehicle(level, vehicle, pillager);
             PillagerCombat.setCrossbowAttackRange(pillager, 16.0f);
 
-            if (i == 1 && level.getRandom().nextDouble() < Config.getInstance().instrumentChance) {
+            // The second seat, or the second pillager of the horde for single seaters
+            if ((i == 1 || pillagersBefore + i == 1) && level.getRandom().nextDouble() < Config.getInstance().instrumentChance) {
                 ImmersiveMelodiesCompat.getInstrument(level).ifPresentOrElse(stack -> {
                     ImmersiveMelodiesCompat.playTrack(level, stack, hordeType);
                     pillager.setItemInHand(InteractionHand.MAIN_HAND, stack);
@@ -140,12 +142,12 @@ public class HordeSpawnUtil {
         return crew;
     }
 
-    public static List<Raider> spawnPillagerVehicleGroup(ServerLevel level, Entity vehicle, Vec3 spawnPos, int seats, @Nullable ServerPlayer target, String hordeType) {
+    public static List<Raider> spawnPillagerVehicleGroup(ServerLevel level, Entity vehicle, Vec3 spawnPos, int seats, @Nullable ServerPlayer target, String hordeType, List<Entity> horde) {
         placeRandomly(level, vehicle, spawnPos);
         markTransient(vehicle);
         level.addFreshEntity(vehicle);
 
-        List<Raider> crew = addPillagerCrew(level, vehicle, seats, hordeType);
+        List<Raider> crew = addPillagerCrew(level, vehicle, seats, hordeType, horde);
         if (target != null) {
             crew.forEach(raider -> raider.setTarget(target));
         }
@@ -217,6 +219,7 @@ public class HordeSpawnUtil {
         raider.setPos(vehicle.position());
         raider.addTag(ImmersivePillagers.MOD_ID);
         markTransient(raider);
+        raider.setPersistenceRequired();
         level.addFreshEntity(raider);
         raider.startRiding(vehicle, true, true);
     }
