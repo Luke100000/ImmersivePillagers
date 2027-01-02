@@ -55,6 +55,15 @@ public class ReinforcedChestBlock extends ChestBlock {
     }
 
     @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // A locked chest hides its content, unlock it so it still spills when destroyed
+        if (state.getValue(LOCKED) && !newState.is(this) && level.getBlockEntity(pos) instanceof ReinforcedChestBlockEntity chest) {
+            chest.setBlockState(state.setValue(LOCKED, false));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (state.getValue(LOCKED)) {
             if (!player.getItemInHand(hand).is(ImmersivePillagersItems.RUSTY_KEY.get())) {
