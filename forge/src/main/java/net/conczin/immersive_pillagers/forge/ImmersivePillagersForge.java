@@ -63,6 +63,9 @@ public class ImmersivePillagersForge {
         event.register(ImmersivePillagersEntities.UNDEAD_PILLAGER.get(), SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(ImmersivePillagersEntities.UNDEAD_VINDICATOR.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
