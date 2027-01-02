@@ -3,15 +3,17 @@
 * Fixed random hordes not spawning
 * Winning a war horde now also stops illagers from spawning in camps, outposts and labs nearby
 * Fixed horde pillagers not using their longer crossbow range
-* Creative and spectator players no longer receive hordes
-* Fixed reinforced chests dropping nothing, placed ones are unlocked
+* Random and chest raids no longer target creative or spectator players
+* Broken reinforced chests now drop themselves and their content
+* Placed reinforced chests are now unlocked
 * Hoppers can no longer empty locked reinforced chests
 * Fixed horse and spider raiders never playing music
 * Overworld biomes without their own horde now get ground raiders
 * Added missing statistic names
 * Raid mounts you ride or leash no longer disappear
 * Undead pillagers and vindicators no longer spawn in lit places
-* Hordes only count as defeated if at least half of the raiders died
+* A horde only counts as defeated once at least half of its raiders have died
+* Horde raiders no longer despawn
 
 # 0.1.6
 
