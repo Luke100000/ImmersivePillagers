@@ -4,6 +4,7 @@
 * Winning a war horde now also stops illagers from spawning in camps, outposts and labs nearby
 * Fixed horde pillagers not using their longer crossbow range
 * Creative and spectator players no longer receive hordes
+* Fixed reinforced chests dropping nothing, placed ones are unlocked
 
 # 0.1.6
 
