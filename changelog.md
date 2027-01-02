@@ -10,6 +10,7 @@
 * Overworld biomes without their own horde now get ground raiders
 * Added missing statistic names
 * Raid mounts you ride or leash no longer disappear
+* Undead pillagers no longer spawn in lit places
 
 # 0.1.6
 

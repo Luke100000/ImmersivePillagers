@@ -6,6 +6,10 @@ import net.conczin.immersive_pillagers.entity.UndeadEvoker;
 import net.conczin.immersive_pillagers.entity.UndeadPillager;
 import net.conczin.immersive_pillagers.entity.UndeadVindicator;
 import net.conczin.immersive_pillagers.network.Networking;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.PatrollingMonster;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -24,6 +28,7 @@ public class ImmersivePillagersForge {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addListener(ImmersivePillagersForge::register);
         modEventBus.addListener(ImmersivePillagersForge::registerAttributes);
+        modEventBus.addListener(ImmersivePillagersForge::registerSpawnPlacements);
         ImmersivePillagers.init();
         if (ModList.get().isLoaded("immersive_aircraft")) {
             AircraftCompat.register();
@@ -52,6 +57,12 @@ public class ImmersivePillagersForge {
                     ImmersivePillagers.locate("main"), ImmersivePillagersItems.CREATIVE_TAB.get()
             ));
         }
+    }
+
+    private static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
+        event.register(ImmersivePillagersEntities.UNDEAD_PILLAGER.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private static void registerAttributes(EntityAttributeCreationEvent event) {
