@@ -2,6 +2,7 @@
 
 * Fixed random hordes not spawning
 * Winning a war horde now also stops illagers from spawning in camps, outposts and labs nearby
+* Fixed horde pillagers not using their longer crossbow range
 
 # 0.1.6
 
