@@ -8,6 +8,7 @@
 * Hoppers can no longer empty locked reinforced chests
 * Fixed horse and spider raiders never playing music
 * Overworld biomes without their own horde now get ground raiders
+* Added missing statistic names
 
 # 0.1.6
 
