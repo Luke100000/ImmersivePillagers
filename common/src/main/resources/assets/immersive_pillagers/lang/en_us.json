@@ -40,6 +40,9 @@
   "item.immersive_pillagers.raiders_horn": "Raider's Horn",
   "item.immersive_pillagers.raiders_horn.tooltip": "Call a devastating war horde to cleanse this region once and for all.",
   "item.immersive_pillagers.reinforced_chest": "Reinforced Chest",
+  "item.immersive_pillagers.undead_pillager_spawn_egg": "Undead Pillager Spawn Egg",
+  "item.immersive_pillagers.undead_evoker_spawn_egg": "Undead Evoker Spawn Egg",
+  "item.immersive_pillagers.undead_vindicator_spawn_egg": "Undead Vindicator Spawn Egg",
 
   "advancement.immersive_pillagers.illager_literacy": "Illager Literacy",
   "advancement.immersive_pillagers.illager_literacy.description": "Collect all illager research documents to obtain illager literacy.",

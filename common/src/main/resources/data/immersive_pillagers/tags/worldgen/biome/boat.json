@@ -3,6 +3,9 @@
     "#minecraft:is_ocean",
     "#minecraft:is_river",
     "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    {"id": "still_life:temperate_swamp", "required": false},
+    {"id": "still_life:mediterranean_swamp", "required": false},
+    {"id": "still_life:mangrove_marsh", "required": false}
   ]
 }
