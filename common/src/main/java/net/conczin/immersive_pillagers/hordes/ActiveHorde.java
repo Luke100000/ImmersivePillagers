@@ -34,6 +34,7 @@ public class ActiveHorde {
     private BlockPos regionToLiberate;
     private final Set<UUID> members = new HashSet<>();
     private boolean hasPlayerKill;
+    private int deaths;
     private final int initialMembers;
     private final ServerBossEvent bossEvent;
 
@@ -107,7 +108,8 @@ public class ActiveHorde {
         members.removeIf(this::removeInactiveMember);
 
         if (members.isEmpty()) {
-            if (hasPlayerKill) {
+            // Members which only despawned or unloaded do not count as defeated
+            if (hasPlayerKill && deaths * 2 >= initialMembers) {
                 awardWaveCompletion();
             }
             bossEvent.removeAllPlayers();
@@ -145,7 +147,10 @@ public class ActiveHorde {
                 return false;
             }
 
-            hasPlayerKill |= living.isDeadOrDying() && living.getKillCredit() instanceof ServerPlayer;
+            if (living.isDeadOrDying()) {
+                deaths++;
+                hasPlayerKill |= living.getKillCredit() instanceof ServerPlayer;
+            }
             return true;
         }
 

@@ -217,6 +217,7 @@ public class HordeSpawnUtil {
         raider.setPos(vehicle.position());
         raider.addTag(ImmersivePillagers.MOD_ID);
         markTransient(raider);
+        raider.setPersistenceRequired();
         level.addFreshEntity(raider);
         raider.startRiding(vehicle, true);
     }

@@ -11,6 +11,7 @@
 * Added missing statistic names
 * Raid mounts you ride or leash no longer disappear
 * Undead pillagers no longer spawn in lit places
+* Hordes only count as defeated if at least half of the raiders died
 
 # 0.1.6
 
