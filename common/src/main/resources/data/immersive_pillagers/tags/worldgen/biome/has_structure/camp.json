@@ -8,6 +8,16 @@
     "minecraft:flower_forest",
     "minecraft:birch_forest",
     "minecraft:old_growth_birch_forest",
-    "minecraft:cherry_grove"
+    "minecraft:cherry_grove",
+    {"id": "still_life:alpine_plains", "required": false},
+    {"id": "still_life:alpine_heathlands", "required": false},
+    {"id": "still_life:mixed_forest_steppe", "required": false},
+    {"id": "still_life:cold_steppe", "required": false},
+    {"id": "still_life:warm_temperate_clearings", "required": false},
+    {"id": "still_life:birch_forest", "required": false},
+    {"id": "still_life:temperate_forest", "required": false},
+    {"id": "still_life:temperate_mixed_forest", "required": false},
+    {"id": "still_life:warm_temperate_woodlands", "required": false},
+    {"id": "still_life:mediterranean_forest", "required": false}
   ]
 }
