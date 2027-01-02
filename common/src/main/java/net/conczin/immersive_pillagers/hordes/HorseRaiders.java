@@ -27,7 +27,7 @@ public class HorseRaiders {
                 continue;
             }
 
-            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), 1, target, PillagerManager.HORDE_HORSE));
+            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), 1, target, PillagerManager.HORDE_HORSE, members));
         }
         if (members.isEmpty()) {
             return Optional.empty();

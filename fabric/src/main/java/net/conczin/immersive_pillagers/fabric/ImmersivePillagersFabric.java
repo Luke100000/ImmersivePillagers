@@ -16,6 +16,10 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.PatrollingMonster;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public class ImmersivePillagersFabric implements ModInitializer {
     @Override
@@ -41,6 +45,11 @@ public class ImmersivePillagersFabric implements ModInitializer {
         FabricDefaultAttributeRegistry.register(ImmersivePillagersEntities.UNDEAD_PILLAGER.get(), UndeadPillager.createAttributes());
         FabricDefaultAttributeRegistry.register(ImmersivePillagersEntities.UNDEAD_EVOKER.get(), UndeadEvoker.createAttributes());
         FabricDefaultAttributeRegistry.register(ImmersivePillagersEntities.UNDEAD_VINDICATOR.get(), UndeadVindicator.createAttributes());
+
+        SpawnPlacements.register(ImmersivePillagersEntities.UNDEAD_PILLAGER.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules);
+        SpawnPlacements.register(ImmersivePillagersEntities.UNDEAD_VINDICATOR.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules);
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ImmersivePillagers.locate("main"), ImmersivePillagersItems.CREATIVE_TAB.get());
 

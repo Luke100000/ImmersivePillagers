@@ -40,6 +40,7 @@ public class ReinforcedChestBlock extends ChestBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState()
+                .setValue(LOCKED, false)
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(TYPE, ChestType.SINGLE)
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == net.minecraft.world.level.material.Fluids.WATER);
@@ -53,6 +54,15 @@ public class ReinforcedChestBlock extends ChestBlock {
     @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         return state.getValue(LOCKED) ? 0.0F : super.getDestroyProgress(state, player, level, pos);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // A locked chest hides its content, unlock it so it still spills when destroyed
+        if (state.getValue(LOCKED) && !newState.is(this) && level.getBlockEntity(pos) instanceof ReinforcedChestBlockEntity chest) {
+            chest.setBlockState(state.setValue(LOCKED, false));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
