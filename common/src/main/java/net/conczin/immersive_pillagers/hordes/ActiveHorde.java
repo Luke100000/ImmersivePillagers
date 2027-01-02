@@ -158,7 +158,8 @@ public class ActiveHorde {
             if (entity != null) {
                 Entity vehicle = entity.getVehicle();
                 entity.discard();
-                if (vehicle != null) {
+                // Only take the raid mounts along, not captured ones or player boats
+                if (vehicle != null && vehicle.getTags().contains(ImmersivePillagers.HORDE_ENTITY_TAG)) {
                     vehicle.discard();
                 }
             }

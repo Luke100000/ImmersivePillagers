@@ -9,6 +9,7 @@
 * Fixed horse and spider raiders never playing music
 * Overworld biomes without their own horde now get ground raiders
 * Added missing statistic names
+* Raid mounts you ride or leash no longer disappear
 
 # 0.1.6
 
