@@ -42,6 +42,7 @@ public class GroundRaiders {
             HordeSpawnUtil.placeRandomly(level, raider, spawnPos.get());
             raider.addTag(ImmersivePillagers.MOD_ID);
             HordeSpawnUtil.markTransient(raider);
+            raider.setPersistenceRequired();
             level.addFreshEntity(raider);
             if (target != null) {
                 raider.setTarget(target);

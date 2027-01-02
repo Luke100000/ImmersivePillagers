@@ -7,6 +7,7 @@ import net.conczin.immersive_pillagers.ImmersivePillagers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -15,25 +16,26 @@ import java.util.ArrayList;
 
 public final class HordeRegionData extends SavedData {
     public static final int SPAWN_REGION_SIZE = 256;
+    private static final int LIBERATION_RADIUS = 128;
 
     private static final String DATA_NAME = ImmersivePillagers.MOD_ID + "_horde_regions";
 
     private static final Codec<LongSet> LONG_SET_CODEC = Codec.LONG.listOf().xmap(LongOpenHashSet::new, ArrayList::new);
-    private static final Codec<HordeRegionData> CODEC = LONG_SET_CODEC.optionalFieldOf("enabled_spawn_regions", new LongOpenHashSet())
-            .xmap(HordeRegionData::new, HordeRegionData::enabledSpawnRegions)
+    private static final Codec<HordeRegionData> CODEC = LONG_SET_CODEC.optionalFieldOf("liberated_regions", new LongOpenHashSet())
+            .xmap(HordeRegionData::new, HordeRegionData::liberatedRegions)
             .codec();
     private static final SavedDataType<HordeRegionData> DATA_TYPE = new SavedDataType<>(
             ImmersivePillagers.locate(DATA_NAME), HordeRegionData::new, CODEC, DataFixTypes.SAVED_DATA_MAP_DATA
     );
 
-    private final LongSet enabledSpawnRegions;
+    private final LongSet liberatedRegions;
 
     public HordeRegionData() {
         this(new LongOpenHashSet());
     }
 
-    private HordeRegionData(LongSet enabledSpawnRegions) {
-        this.enabledSpawnRegions = new LongOpenHashSet(enabledSpawnRegions);
+    private HordeRegionData(LongSet liberatedRegions) {
+        this.liberatedRegions = new LongOpenHashSet(liberatedRegions);
     }
 
     public static HordeRegionData get(ServerLevel level) {
@@ -44,18 +46,29 @@ public final class HordeRegionData extends SavedData {
         return ChunkPos.pack(Math.floorDiv(position.getX(), SPAWN_REGION_SIZE), Math.floorDiv(position.getZ(), SPAWN_REGION_SIZE));
     }
 
-    public void enableSpawningAt(BlockPos position) {
-        if (enabledSpawnRegions.add(spawnRegionKey(position))) {
-            setDirty();
+    // Liberates every region touched by the circle around the position
+    public void liberate(BlockPos position) {
+        int minX = Math.floorDiv(position.getX() - LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int maxX = Math.floorDiv(position.getX() + LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int minZ = Math.floorDiv(position.getZ() - LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        int maxZ = Math.floorDiv(position.getZ() + LIBERATION_RADIUS, SPAWN_REGION_SIZE);
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                int dx = position.getX() - Mth.clamp(position.getX(), x * SPAWN_REGION_SIZE, (x + 1) * SPAWN_REGION_SIZE - 1);
+                int dz = position.getZ() - Mth.clamp(position.getZ(), z * SPAWN_REGION_SIZE, (z + 1) * SPAWN_REGION_SIZE - 1);
+                if (dx * dx + dz * dz <= LIBERATION_RADIUS * LIBERATION_RADIUS && liberatedRegions.add(ChunkPos.pack(x, z))) {
+                    setDirty();
+                }
+            }
         }
     }
 
-    public boolean isSpawningEnabledAt(BlockPos position) {
-        return enabledSpawnRegions.contains(spawnRegionKey(position));
+    public boolean isLiberated(BlockPos position) {
+        return liberatedRegions.contains(spawnRegionKey(position));
     }
 
-    public LongSet enabledSpawnRegions() {
-        return new LongOpenHashSet(enabledSpawnRegions);
+    public LongSet liberatedRegions() {
+        return new LongOpenHashSet(liberatedRegions);
     }
 
 }
