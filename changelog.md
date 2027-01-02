@@ -1,3 +1,8 @@
+# 0.3.0
+
+* Added spawn eggs
+* Added compat with Still Life biome tags
+
 # 0.2.0
 
 * Fixed random hordes not spawning

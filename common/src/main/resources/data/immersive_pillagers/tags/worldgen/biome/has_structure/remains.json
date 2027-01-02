@@ -4,6 +4,11 @@
     "minecraft:plains",
     "minecraft:sunflower_plains",
     "minecraft:meadow",
-    "minecraft:cherry_grove"
+    "minecraft:cherry_grove",
+    {"id": "still_life:alpine_plains", "required": false},
+    {"id": "still_life:alpine_heathlands", "required": false},
+    {"id": "still_life:mixed_forest_steppe", "required": false},
+    {"id": "still_life:cold_steppe", "required": false},
+    {"id": "still_life:warm_temperate_clearings", "required": false}
   ]
 }

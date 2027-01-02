@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -25,14 +26,19 @@ public final class ImmersivePillagersNeoForge {
     private static final NetworkingImpl NETWORKING = new NetworkingImpl();
 
     public ImmersivePillagersNeoForge(IEventBus modEventBus) {
+        ImmersivePillagersItems.spawnEggFactory = DeferredSpawnEggItem::new;
+
         modEventBus.addListener(ImmersivePillagersNeoForge::register);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerAttributes);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerPayloadHandlers);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerSpawnPlacements);
+
         ImmersivePillagers.init();
+
         if (ModList.get().isLoaded("immersive_aircraft")) {
             AircraftCompat.register();
         }
+
         Networking.initialize();
     }
 
