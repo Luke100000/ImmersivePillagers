@@ -7,6 +7,7 @@
 * Fixed reinforced chests dropping nothing, placed ones are unlocked
 * Hoppers can no longer empty locked reinforced chests
 * Fixed horse and spider raiders never playing music
+* Overworld biomes without their own horde now get ground raiders
 
 # 0.1.6
 
