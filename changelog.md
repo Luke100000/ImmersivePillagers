@@ -6,6 +6,7 @@
 * Creative and spectator players no longer receive hordes
 * Fixed reinforced chests dropping nothing, placed ones are unlocked
 * Hoppers can no longer empty locked reinforced chests
+* Fixed horse and spider raiders never playing music
 
 # 0.1.6
 

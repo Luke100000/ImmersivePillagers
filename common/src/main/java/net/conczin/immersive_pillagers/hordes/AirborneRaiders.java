@@ -34,7 +34,7 @@ public class AirborneRaiders {
             }
 
             int seats = VehicleDataLoader.get(entity.identifier).getPassengerPositions().size();
-            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), seats, target, PillagerManager.HORDE_GYRODYNE));
+            members.addAll(HordeSpawnUtil.spawnPillagerVehicleGroup(level, entity, spawnPos.get(), seats, target, PillagerManager.HORDE_GYRODYNE, members));
         }
         if (members.isEmpty()) {
             return Optional.empty();
