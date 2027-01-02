@@ -5,6 +5,7 @@
 * Fixed horde pillagers not using their longer crossbow range
 * Creative and spectator players no longer receive hordes
 * Fixed reinforced chests dropping nothing, placed ones are unlocked
+* Hoppers can no longer empty locked reinforced chests
 
 # 0.1.6
 
