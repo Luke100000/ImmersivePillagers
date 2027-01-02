@@ -29,10 +29,13 @@ public final class ImmersivePillagersNeoForge {
         modEventBus.addListener(ImmersivePillagersNeoForge::registerAttributes);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerPayloadHandlers);
         modEventBus.addListener(ImmersivePillagersNeoForge::registerSpawnPlacements);
+
         ImmersivePillagers.init();
+
         if (ModList.get().isLoaded("immersive_aircraft")) {
             AircraftCompat.register();
         }
+
         Networking.initialize();
     }
 

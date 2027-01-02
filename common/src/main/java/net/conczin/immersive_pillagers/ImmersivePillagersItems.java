@@ -13,6 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -24,6 +25,9 @@ public final class ImmersivePillagersItems {
     public static final Supplier<Item> CRUDE_TOTEM_OF_UNDYING = Suppliers.memoize(() -> new TooltippedItem(properties("crude_totem_of_undying").stacksTo(1), "item.immersive_pillagers.crude_totem_of_undying.tooltip"));
     public static final Supplier<Item> RAIDERS_HORN = Suppliers.memoize(() -> new RaidersHornItem(properties("raiders_horn").stacksTo(1).durability(3)));
     public static final Supplier<Item> REINFORCED_CHEST = Suppliers.memoize(() -> new BlockItem(ImmersivePillagersBlocks.REINFORCED_CHEST.get(), properties("reinforced_chest").useBlockDescriptionPrefix()));
+    public static final Supplier<Item> UNDEAD_PILLAGER_SPAWN_EGG = Suppliers.memoize(() -> new SpawnEggItem(properties("undead_pillager_spawn_egg").spawnEgg(ImmersivePillagersEntities.UNDEAD_PILLAGER.get())));
+    public static final Supplier<Item> UNDEAD_EVOKER_SPAWN_EGG = Suppliers.memoize(() -> new SpawnEggItem(properties("undead_evoker_spawn_egg").spawnEgg(ImmersivePillagersEntities.UNDEAD_EVOKER.get())));
+    public static final Supplier<Item> UNDEAD_VINDICATOR_SPAWN_EGG = Suppliers.memoize(() -> new SpawnEggItem(properties("undead_vindicator_spawn_egg").spawnEgg(ImmersivePillagersEntities.UNDEAD_VINDICATOR.get())));
 
     private static Item.Properties properties(String name) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ImmersivePillagers.locate(name)));
@@ -39,6 +43,9 @@ public final class ImmersivePillagersItems {
                 output.accept(CRUDE_TOTEM_OF_UNDYING.get());
                 output.accept(RAIDERS_HORN.get());
                 output.accept(REINFORCED_CHEST.get());
+                output.accept(UNDEAD_PILLAGER_SPAWN_EGG.get());
+                output.accept(UNDEAD_EVOKER_SPAWN_EGG.get());
+                output.accept(UNDEAD_VINDICATOR_SPAWN_EGG.get());
             })
             .build());
 
@@ -49,5 +56,8 @@ public final class ImmersivePillagersItems {
         registrar.accept(ImmersivePillagers.locate("crude_totem_of_undying"), CRUDE_TOTEM_OF_UNDYING.get());
         registrar.accept(ImmersivePillagers.locate("raiders_horn"), RAIDERS_HORN.get());
         registrar.accept(ImmersivePillagers.locate("reinforced_chest"), REINFORCED_CHEST.get());
+        registrar.accept(ImmersivePillagers.locate("undead_pillager_spawn_egg"), UNDEAD_PILLAGER_SPAWN_EGG.get());
+        registrar.accept(ImmersivePillagers.locate("undead_evoker_spawn_egg"), UNDEAD_EVOKER_SPAWN_EGG.get());
+        registrar.accept(ImmersivePillagers.locate("undead_vindicator_spawn_egg"), UNDEAD_VINDICATOR_SPAWN_EGG.get());
     }
 }
