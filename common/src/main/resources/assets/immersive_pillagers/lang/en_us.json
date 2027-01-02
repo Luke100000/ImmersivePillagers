@@ -16,6 +16,14 @@
   "horde.immersive_pillagers.spider": "Spider Raiders",
   "horde.immersive_pillagers.undead": "Undead Raiders",
   
+  "stat.immersive_pillagers.waves_defeated/ground": "Ground Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/camel": "Camel Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/boat": "Boat Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/horse": "Horse Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/spider": "Spider Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/undead": "Undead Raids Defeated",
+  "stat.immersive_pillagers.waves_defeated/gyrodyne": "Gyrodyne Raids Defeated",
+
   "entity.immersive_pillagers.undead_pillager": "Undead Pillager",
   "entity.immersive_pillagers.undead_evoker": "Undead Evoker",
   "entity.immersive_pillagers.undead_vindicator": "Undead Vindicator",

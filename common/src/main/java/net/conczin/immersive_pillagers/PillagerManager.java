@@ -26,6 +26,7 @@ import net.minecraft.world.entity.monster.illager.Pillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -83,7 +84,8 @@ public class PillagerManager {
                 return horde;
             }
         }
-        return Optional.empty();
+        // Overworld biomes without a horde of their own get ground raiders
+        return level.dimension() == Level.OVERWORLD ? spawnHorde(HORDE_GROUND, level, position, target, difficulty) : Optional.empty();
     }
 
     public static boolean canReceiveBounty(ServerPlayer target) {
@@ -93,7 +95,7 @@ public class PillagerManager {
                && !target.level().isVillage(target.blockPosition());
     }
 
-    private static boolean canBeHordeTarget(Player player) {
+    static boolean canBeHordeTarget(Player player) {
         return player.isAlive() && !player.isCreative() && !player.isSpectator();
     }
 
