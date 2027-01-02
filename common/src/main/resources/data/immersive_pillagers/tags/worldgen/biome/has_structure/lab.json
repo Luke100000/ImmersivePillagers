@@ -3,6 +3,9 @@
   "values": [
     "minecraft:dark_forest",
     "minecraft:old_growth_pine_taiga",
-    "minecraft:old_growth_spruce_taiga"
+    "minecraft:old_growth_spruce_taiga",
+    {"id": "still_life:old_growth_temperate_forest", "required": false},
+    {"id": "still_life:evergreen_taiga", "required": false},
+    {"id": "still_life:pine_woods", "required": false}
   ]
 }

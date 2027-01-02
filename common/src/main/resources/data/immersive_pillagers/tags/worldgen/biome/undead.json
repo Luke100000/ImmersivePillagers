@@ -2,6 +2,12 @@
   "values": [
     "minecraft:dark_forest",
     "minecraft:swamp",
-    "minecraft:mangrove_swamp"
+    "minecraft:mangrove_swamp",
+    {"id": "still_life:old_growth_temperate_forest", "required": false},
+    {"id": "still_life:mire", "required": false},
+    {"id": "still_life:bog", "required": false},
+    {"id": "still_life:temperate_swamp", "required": false},
+    {"id": "still_life:mediterranean_swamp", "required": false},
+    {"id": "still_life:mangrove_marsh", "required": false}
   ]
 }
