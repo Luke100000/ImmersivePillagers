@@ -93,7 +93,7 @@ public class PillagerManager {
                && !target.serverLevel().isVillage(target.blockPosition());
     }
 
-    private static boolean canBeHordeTarget(Player player) {
+    static boolean canBeHordeTarget(Player player) {
         return player.isAlive() && !player.isCreative() && !player.isSpectator();
     }
 

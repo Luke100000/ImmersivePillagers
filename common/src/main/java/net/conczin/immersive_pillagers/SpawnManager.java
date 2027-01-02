@@ -29,7 +29,7 @@ public final class SpawnManager {
         BlockPos position = player.blockPosition();
         long gameTime = level.getGameTime();
 
-        if (PillagerManager.hasActiveHordeNearby(level, position)) {
+        if (!PillagerManager.canBeHordeTarget(player) || PillagerManager.hasActiveHordeNearby(level, position)) {
             return;
         }
 
